@@ -18,6 +18,8 @@ from app.core.config import DATA_DIR, DEFAULT_TOP_K, MAX_UPLOAD_SIZE
 from app.clients.embedding import embed_passages, embed_query, load_model, vector_size
 from app.services.extraction import ExtractionError, extract_pages
 
+from app.api.health import router as health_router
+
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
 logger = logging.getLogger(__name__)
 
@@ -30,6 +32,7 @@ async def lifespan(app):
     yield
 
 app = FastAPI(title="PDF Ingestor & Semantic Search API", lifespan=lifespan)
+app.include_router(health_router)
 
 class SearchRequest(BaseModel):
     query: str

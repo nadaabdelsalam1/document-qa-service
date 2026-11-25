@@ -65,3 +65,14 @@ def search(vector, top_k):
         }
         for p in response.points
     ]
+
+def is_ready():
+    # used by /ready: never raises and never retries, just reports
+    if client is None:
+        return False
+    try:
+        client.get_collections()
+        return True
+    except Exception as e:
+        logger.warning("Qdrant readiness check failed: %s", e)
+        return False
