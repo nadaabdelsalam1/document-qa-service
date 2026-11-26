@@ -1,0 +1,5 @@
+[
+  {"question": "Which formatting is used to show deleted text?", "expected_document": "sample1.pdf", "expected_keywords": ["strikethrough"]},
+  {"question": "What does the document say about block quotes?", "expected_document": "sample1.pdf", "expected_keywords": ["block quote"]},
+  {"question": "How does quantum entanglement work?", "expected_document": null}
+]

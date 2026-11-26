@@ -1,0 +1,40 @@
+{
+  "summary": {
+    "label": "chunk1000",
+    "questions": 3,
+    "hit_at_k": 1.0,
+    "top1": 1.0,
+    "keyword_hit": 1.0,
+    "answered_when_answerable": 1.0,
+    "cited_correct_doc": 1.0,
+    "refused_when_unanswerable": 1.0
+  },
+  "rows": [
+    {
+      "question": "Which formatting is used to show deleted text?",
+      "answerable": true,
+      "answered": true,
+      "confidence": 0.84,
+      "hit_at_k": true,
+      "top1": true,
+      "keyword_hit": true,
+      "cited_correct_doc": true
+    },
+    {
+      "question": "What does the document say about block quotes?",
+      "answerable": true,
+      "answered": true,
+      "confidence": 0.76,
+      "hit_at_k": true,
+      "top1": true,
+      "keyword_hit": true,
+      "cited_correct_doc": true
+    },
+    {
+      "question": "How does quantum entanglement work?",
+      "answerable": false,
+      "answered": false,
+      "confidence": 0.0
+    }
+  ]
+}
