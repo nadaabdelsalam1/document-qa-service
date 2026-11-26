@@ -17,6 +17,8 @@ from app.services.chunking import chunk_pages
 from app.core.config import DATA_DIR, DEFAULT_TOP_K, MAX_UPLOAD_SIZE
 from app.clients.embedding import embed_passages, embed_query, load_model, vector_size
 from app.services.extraction import ExtractionError, extract_pages
+from app.core.database import Base, engine
+from app.repositories import models  # noqa: F401  (importing registers the tables)
 
 from app.api.health import router as health_router
 
@@ -28,6 +30,7 @@ async def lifespan(app):
     logger.info("Loading embedding model...")
     load_model()
     store.connect_and_prepare(vector_size())
+    Base.metadata.create_all(engine)
     logger.info("Startup complete")
     yield
 
