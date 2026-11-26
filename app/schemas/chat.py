@@ -7,6 +7,7 @@ class ChatRequest(BaseModel):
     question: str
     document_id: str | None = None   # limit the answer to one document
     top_k: int = Field(DEFAULT_TOP_K, ge=1, le=20)
+    session_id: str | None = None
 
 
 class Citation(BaseModel):
@@ -24,3 +25,4 @@ class ChatResponse(BaseModel):
     citations: list[Citation]
     confidence: float          # 0 to 1, derived from the retrieval score
     missing_info: list[str]    # what couldn't be found, empty when answered
+    session_id: str
