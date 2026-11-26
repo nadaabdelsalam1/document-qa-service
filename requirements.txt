@@ -4,3 +4,6 @@ python-multipart==0.0.32
 pypdf==6.19.0
 fastembed==0.8.1
 qdrant-client==1.12.2
+psycopg==3.3.9
+psycopg-binary==3.3.9
+SQLAlchemy==2.1.9
