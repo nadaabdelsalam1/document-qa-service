@@ -3,6 +3,7 @@ from fastapi.responses import JSONResponse
 
 from app.repositories import vector_store
 from app.schemas.health import HealthResponse, ReadyResponse
+from app.core import database
 
 router = APIRouter()
 
@@ -19,7 +20,10 @@ def health():
     responses={503: {"model": ReadyResponse}},
 )
 def ready():
-    checks = {"qdrant": "ok" if vector_store.is_ready() else "unreachable"}
+    checks = {
+        "qdrant": "ok" if vector_store.is_ready() else "unreachable",
+        "postgres": "ok" if database.is_ready() else "unreachable",
+    }
 
     if all(value == "ok" for value in checks.values()):
         return {"status": "ready", "checks": checks}
