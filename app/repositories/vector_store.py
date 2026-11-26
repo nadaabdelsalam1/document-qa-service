@@ -2,7 +2,7 @@ import time
 import uuid
 import logging
 from qdrant_client import QdrantClient
-from qdrant_client.models import VectorParams, Distance, PointStruct
+from qdrant_client.models import Distance, FieldCondition, Filter, MatchValue, PointStruct, VectorParams
 from app.core.config import QDRANT_HOST, QDRANT_PORT, COLLECTION_NAME
 
 logger = logging.getLogger(__name__)
@@ -54,11 +54,18 @@ def upsert_chunks(document_id, doc_name, chunks, vectors, batch_size=64):
         client.upsert(collection_name=COLLECTION_NAME, points=points[i:i + batch_size], wait=True)
 
 
-def search(vector, top_k):
+def search(vector, top_k, document_id=None):
+    query_filter = None
+    if document_id:
+        # only chunks that belong to this document
+        query_filter = Filter(
+            must=[FieldCondition(key="document_id", match=MatchValue(value=document_id))]
+        )
     response = client.query_points(
         collection_name=COLLECTION_NAME,
         query=vector,
         limit=top_k,
+        query_filter=query_filter,
         with_payload=True,
     )
     return [
@@ -66,6 +73,7 @@ def search(vector, top_k):
             "document_id": p.payload.get("document_id"),
             "document": p.payload["document"],
             "page": p.payload.get("page"),
+            "chunk_index": p.payload.get("chunk_index"),
             "score": round(p.score, 4),
             "content": p.payload["content"],
         }
