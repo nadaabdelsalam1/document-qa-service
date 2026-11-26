@@ -30,15 +30,18 @@ def connect_and_prepare(dim, retries=15):
         logger.info("Created collection '%s' (dim=%s)", COLLECTION_NAME, dim)
 
 # Qdrant ids must be ints or UUIDs. Same file + same chunk index gives the same id, so re-uploads overwrite
-def point_id(doc_hash, index):
-    return str(uuid.uuid5(uuid.NAMESPACE_URL, f"{doc_hash}:{index}"))
+def point_id(document_id, index):
+    # Qdrant ids must be ints or UUIDs. Same document + same chunk index gives the same id
+    return str(uuid.uuid5(uuid.NAMESPACE_URL, f"{document_id}:{index}"))
 
-def upsert_chunks(doc_name, doc_hash, chunks, vectors, batch_size=64):
+
+def upsert_chunks(document_id, doc_name, chunks, vectors, batch_size=64):
     points = [
         PointStruct(
-            id=point_id(doc_hash, c["index"]),
+            id=point_id(document_id, c["index"]),
             vector=v,
             payload={
+                "document_id": document_id,
                 "document": doc_name,
                 "page": c["page"],
                 "chunk_index": c["index"],
@@ -50,6 +53,7 @@ def upsert_chunks(doc_name, doc_hash, chunks, vectors, batch_size=64):
     for i in range(0, len(points), batch_size):
         client.upsert(collection_name=COLLECTION_NAME, points=points[i:i + batch_size], wait=True)
 
+
 def search(vector, top_k):
     response = client.query_points(
         collection_name=COLLECTION_NAME,
@@ -59,7 +63,9 @@ def search(vector, top_k):
     )
     return [
         {
+            "document_id": p.payload.get("document_id"),
             "document": p.payload["document"],
+            "page": p.payload.get("page"),
             "score": round(p.score, 4),
             "content": p.payload["content"],
         }
