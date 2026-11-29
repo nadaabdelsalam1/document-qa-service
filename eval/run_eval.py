@@ -21,11 +21,13 @@ def main():
 
     questions = json.loads((ROOT / "eval" / "questions.json").read_text())
 
+    total_chunks = 0
     # make sure every PDF in data/ is ingested (identical files are a no-op)
     for pdf in sorted((ROOT / "data").glob("*.pdf")):
         with open(pdf, "rb") as f:
             r = requests.post(f"{args.url}/v1/documents", files={"file": (pdf.name, f, "application/pdf")})
         r.raise_for_status()
+        total_chunks += r.json()["document"]["chunk_count"]
 
     rows = []
     for q in questions:
@@ -53,6 +55,7 @@ def main():
     summary = {
         "label": args.label,
         "questions": len(rows),
+        "total_chunks": total_chunks,
         "hit_at_k": rate(answerable, "hit_at_k"),
         "top1": rate(answerable, "top1"),
         "keyword_hit": rate(answerable, "keyword_hit"),

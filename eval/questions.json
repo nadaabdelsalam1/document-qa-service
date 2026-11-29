@@ -1,5 +1,15 @@
 [
   {"question": "Which formatting is used to show deleted text?", "expected_document": "sample1.pdf", "expected_keywords": ["strikethrough"]},
   {"question": "What does the document say about block quotes?", "expected_document": "sample1.pdf", "expected_keywords": ["block quote"]},
-  {"question": "How does quantum entanglement work?", "expected_document": null}
+  {"question": "How many GPUs were used to train the models, and which type?", "expected_document": "attention.pdf", "expected_keywords": ["p100"]},
+  {"question": "How long did the base model take to train?", "expected_document": "attention.pdf", "expected_keywords": ["12 hours"]},
+  {"question": "How many sentence pairs are in the English-German training set?", "expected_document": "attention.pdf", "expected_keywords": ["4.5 million"]},
+  {"question": "How does the model know the order of words when it has no recurrence?", "expected_document": "attention.pdf", "expected_keywords": ["positional", "sine"]},
+  {"question": "Why are the dot products scaled before the softmax?", "expected_document": "attention.pdf", "expected_keywords": ["gradients"]},
+  {"question": "What regularization methods were used during training?", "expected_document": "attention.pdf", "expected_keywords": ["dropout", "label smoothing"]},
+  {"question": "What are the advantages of self-attention compared to recurrent layers?", "expected_document": "attention.pdf", "expected_keywords": ["parallel", "path length"]},
+  {"question": "How does quantum entanglement work?", "expected_document": null},
+  {"question": "What pretraining objective does BERT use?", "expected_document": null},
+  {"question": "How many parameters does GPT-3 have?", "expected_document": null},
+  {"question": "What BLEU score was reached on English-to-Chinese translation?", "expected_document": null}
 ]
